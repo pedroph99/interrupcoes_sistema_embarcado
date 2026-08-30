@@ -36,7 +36,7 @@
 /* USER CODE BEGIN PV */
 
 /* frequência atual */
-volatile uint16_t current_frequency = 60;
+volatile uint16_t current_frequency = 1;
 
 /* ponteiro que aponta para current_frequency */
 volatile uint16_t *pointer_current_frequency = &current_frequency;
@@ -295,21 +295,21 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
          * equivale a acessar current_frequency.
          */
 
-        if (*pointer_current_frequency == 60)
+      if (*pointer_current_frequency == 1)
+        {
+            /*
+             * altera current_frequency para 2
+             * usando o ponteiro
+             */
+            *pointer_current_frequency = 2;
+        }
+        else
         {
             /*
              * altera current_frequency para 1
              * usando o ponteiro
              */
             *pointer_current_frequency = 1;
-        }
-        else
-        {
-            /*
-             * altera current_frequency para 60
-             * usando o ponteiro
-             */
-            *pointer_current_frequency = 60;
         }
     }
     else
